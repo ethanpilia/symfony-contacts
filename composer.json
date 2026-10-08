@@ -94,6 +94,10 @@
         ],
         "fix:phpcs" : [
             "php-cs-fixer fix"
+        ],
+        "test:twigcs" : [
+            "vendor/bin/twig-cs-fixer lint"
+        ],
         ]
 
     },
