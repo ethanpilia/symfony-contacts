@@ -107,8 +107,18 @@
         "fix" : [
             "@fix:phpcs, @fix:twigcs"
         ]
-
     },
+
+    "scripts-descriptions" : {
+        "start" : "Start local Web Server",
+        "test:phpcs" : "Test code with PHP CS Fixer",
+        "fix:phpcs" : "Fix code with PHP CS Fixer",
+        "test:twigcs" : "Test Twig Files with Twig CS Fixer",
+        "fix:twigcs" : "Fix Twig files with Twig CS Fixer",
+        "test" : "Run all tests",
+        "fix" : "Run all fixers"
+    },
+
     "conflict": {
         "symfony/symfony": "*"
     },
