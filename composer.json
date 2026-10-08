@@ -100,6 +100,9 @@
         ],
         "fix:twigcs" : [
             "vendor/bin/twig-cs-fixer fix"
+        ],
+        "test" : [
+            "@test:phpcs, @test:twigcs"
         ]
 
     },
