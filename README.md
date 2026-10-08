@@ -7,8 +7,34 @@ Ethan PILIA (`pili0002`)
 - Installation et configuration de Symfony
 - Ecriture du README.md
 
-## Serveur Web Local
-- Lancer le serveur Web avec cette commande :
-```bash
-symfony serve
+## Scripts
+- Lancer le serveur Web local :
 ```
+composer start
+```
+- Vérification du code par PHP CS Fixer :
+```
+composer test:phpcs
+```
+- Correction du code par PHP CS Fixer :
+```
+composer fix:phpcs
+```
+- Vérification du code par Twig CS Fixer :
+```
+composer test:twigcs
+```
+- Correction du code par Twig CS Fixer :
+```
+composer fix:twigcs
+```
+- Effectuer toutes les vérifications :
+```
+composer test
+```
+- Effectuer toutes les corrections :
+```
+composer fix
+```
+
+
