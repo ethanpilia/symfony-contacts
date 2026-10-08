@@ -98,6 +98,8 @@
         "test:twigcs" : [
             "vendor/bin/twig-cs-fixer lint"
         ],
+        "fix:twigcs" : [
+            "vendor/bin/twig-cs-fixer fix"
         ]
 
     },
