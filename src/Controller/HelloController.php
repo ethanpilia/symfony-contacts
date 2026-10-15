@@ -16,15 +16,15 @@ final class HelloController extends AbstractController
         ]);
     }
 
+    #[Route('/hello/{name}/{times}', name: 'app_hello_manyTimes', requirements: ['times' => '\d+'])]
+    public function manyTimes(string $name, int $times = 3): Response
+    {
+        return $this->render('hello/many_times.html.twig', ['name' => $name, 'times' => $times]);
+    }
+
     #[Route('/hello/{name}')]
     public function world(string $name): Response
     {
         return $this->render('hello/world.html.twig', ['name' => $name]);
-    }
-
-    #[Route('/hello/{name}/{times}', name: 'app_hello_manyTimes')]
-    public function manyTimes(string $name, int $times): Response
-    {
-        return $this->render('hello/many_times.html.twig', ['name' => $name, 'times' => $times]);
     }
 }
