@@ -19,6 +19,7 @@ final class HelloController extends AbstractController
     {
         if (0 == $times || $times > 10) {
             $times = 3;
+
             return $this->redirectToRoute('app_hello_manyTimes', ['name' => $name, 'times' => $times]);
         }
 
