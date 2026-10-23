@@ -73,6 +73,6 @@ class ManyTimesCest
         $I->seeResponseCodeIsRedirection();
         $I->followRedirect();
         // Route parameter "times" is not passed to the route because it is optional and the default value is used instead.
-        $I->seeCurrentRouteIs('app_hello_manytimes', ['name' => 'bob'/* , 'times' => 3 */]);
+        $I->seeCurrentRouteIs('app_hello_manyTimes', ['name' => 'bob'/* , 'times' => 3 */]);
     }
 }
