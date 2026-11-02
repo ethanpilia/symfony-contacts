@@ -8,14 +8,12 @@ use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
-    public function _before(ControllerTester $I): void
+    public function contactListContainsRightNumberOfContacts(ControllerTester $i)
     {
-        // Code here will be executed before each test function.
-    }
-
-    // All `public` methods will be executed as tests.
-    public function tryToTest(ControllerTester $I): void
-    {
-        // Write your test content here.
+        $i->amOnPage('/contact');
+        $i->seeResponseCodeIs(200);
+        $i->seeInTitle('Liste des contacts');
+        $i->see('Liste des contacts');
+        $i->seeNumberOfElements('ul li', 195);
     }
 }
