@@ -103,7 +103,7 @@
             "vendor/bin/twig-cs-fixer fix"
         ],
         "test" : [
-            "@test:phpcs, @test:twigcs"
+            "@test:phpcs, @test:twigcs, @test:codeception"
         ],
         "fix" : [
             "@fix:phpcs, @fix:twigcs"
