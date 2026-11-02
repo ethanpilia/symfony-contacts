@@ -36,5 +36,8 @@ composer test
 ```
 composer fix
 ```
-
+- Nettoyer le répertoire "_output" et le code généré par Codeception :
+```
+composer test:codeception
+```
 
