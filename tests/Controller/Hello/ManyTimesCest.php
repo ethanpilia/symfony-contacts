@@ -7,6 +7,7 @@ use Codeception\Attribute\DataProvider;
 use Codeception\Attribute\Examples;
 use Codeception\Example;
 
+
 class ManyTimesCest
 {
     public function defaultNumberOfTimesIsThree(ControllerTester $I): void
