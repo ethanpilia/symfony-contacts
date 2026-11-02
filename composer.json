@@ -102,14 +102,14 @@
         "fix:twigcs" : [
             "vendor/bin/twig-cs-fixer fix"
         ],
+        "test:codeception" : [
+            "codecept clean"
+        ],
         "test" : [
             "@test:phpcs, @test:twigcs, @test:codeception"
         ],
         "fix" : [
             "@fix:phpcs, @fix:twigcs"
-        ],
-        "test:codeception" : [
-            "codecept clean"
         ]
     },
 
@@ -119,6 +119,7 @@
         "fix:phpcs" : "Fix code with PHP CS Fixer",
         "test:twigcs" : "Test Twig Files with Twig CS Fixer",
         "fix:twigcs" : "Fix Twig files with Twig CS Fixer",
+        "test:codeception" : "Cleans output directory and generated code.",
         "test" : "Run all tests",
         "fix" : "Run all fixers"
     },
