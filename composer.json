@@ -107,6 +107,9 @@
         ],
         "fix" : [
             "@fix:phpcs, @fix:twigcs"
+        ],
+        "test:codeception" : [
+            "codecept clean"
         ]
     },
 
