@@ -2,10 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\Contact;
 use App\Repository\ContactRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ContactController extends AbstractController
@@ -20,13 +20,9 @@ final class ContactController extends AbstractController
             ]);
     }
 
-    #[Route('/contact/{contactId}', name: 'app_contact_show')]
-    public function show(int $contactId, ContactRepository $contactRepository): Response
+    #[Route('/contact/{id}', name: 'app_contact_show', requirements: ['id' => '[0-9]+'])]
+    public function show(Contact $contact): Response
     {
-        $contact = $contactRepository->find($contactId);
-        if (!$contact) {
-            throw new NotFoundHttpException("L'identifiant du contact n'existe pas");
-        }
         return $this->render('contact/show.html.twig',
             ['contact' => $contact,
             ]);
