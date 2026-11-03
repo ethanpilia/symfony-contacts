@@ -28,7 +28,7 @@ final class ContactController extends AbstractController
             throw new NotFoundHttpException("L'identifiant du contact n'existe pas");
         }
         return $this->render('contact/show.html.twig',
-            ['contactId' => $contactId,
+            ['contact' => $contact,
             ]);
     }
 }
