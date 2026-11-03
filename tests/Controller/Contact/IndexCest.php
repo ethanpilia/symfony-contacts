@@ -14,6 +14,8 @@ final class IndexCest
         $i->seeResponseCodeIs(200);
         $i->seeInTitle('Liste des contacts');
         $i->see('Liste des contacts');
-        $i->seeNumberOfElements('ul li', 195);
+        $i->seeNumberOfElements('ul li a', 195);
+        $i->click('ul li a');
+        $i->seeCurrentRouteIs('app_contact_show');
     }
 }
