@@ -137,6 +137,7 @@
         "codeception/codeception": "^5.3",
         "codeception/module-asserts": "^3.3",
         "codeception/module-symfony": "^3.11",
+        "doctrine/doctrine-fixtures-bundle": "^4.3",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpunit/phpunit": "^13.4",
         "symfony/browser-kit": "7.4.*",
