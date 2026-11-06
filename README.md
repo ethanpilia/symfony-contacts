@@ -50,3 +50,4 @@ composer db
   - Application des migrations successives sans questions interactives : **` composer db:apply `**
   - Génération des données factices sans questions interactives : **` composer db:generate `**
 
+## Configuration de la base de données
