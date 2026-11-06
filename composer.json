@@ -112,20 +112,11 @@
         "fix" : [
             "@fix:phpcs, @fix:twigcs"
         ],
-        "db:destruct" : [
-            "bin/console doctrine:database:drop --force --if-exists"
-        ],
-        "db:create" : [
-            "bin/console doctrine:database:create"
-        ],
-        "db:apply" : [
-            "bin/console doctrine:migrations:migrate --no-interaction"
-        ],
-        "db:generate" : [
-            "bin/console doctrine:fixtures:load --no-interaction"
-        ],
         "db" : [
-            "@db:destruct, @db:create, @db:apply, @db:generate"
+            "bin/console doctrine:database:drop --force --if-exists",
+            "bin/console doctrine:database:create",
+            "bin/console doctrine:migrations:migrate --no-interaction",
+            "bin/console doctrine:fixtures:load --no-interaction"
         ]
     },
 
@@ -138,11 +129,7 @@
         "test:codeception" : "Cleans output directory and generated code.",
         "test" : "Run all tests",
         "fix" : "Run all fixers",
-        "db:destruct": "Forced destruction of the database",
-        "db:create": "Database creation",
-        "db:apply": "Applying successive migrations without interactive prompts",
-        "db:generate": "Generation of dummy data without interactive questions",
-        "db": "Run all db stage (db:destruct, db:create, db:apply, db:generate)"
+        "db": "Run all db stage (destruct, create, apply, generate)"
     },
 
     "conflict": {
