@@ -40,4 +40,26 @@ composer fix
 ```
 composer test:codeception
 ```
+-  Exécution des étapes db :
+```
+composer db
+```
+
+- Etapes db :
+      - Destruction forcée de la base de données :
+      ```
+      composer db:destruct
+      ```
+      - Création de la base de données :
+      ```
+      composer db:create
+      ```
+      - Application des migrations successives sans questions interactives :
+      ```
+      composer db:apply
+      ```
+      - Génération des données factices sans questions interactives :
+      ```
+      composer db:generate
+      ```
 
