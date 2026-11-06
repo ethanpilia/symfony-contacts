@@ -44,22 +44,9 @@ composer test:codeception
 ```
 composer db
 ```
-
 - Etapes db :
-      - Destruction forcée de la base de données :
-      ```
-      composer db:destruct
-      ```
-      - Création de la base de données :
-      ```
-      composer db:create
-      ```
-      - Application des migrations successives sans questions interactives :
-      ```
-      composer db:apply
-      ```
-      - Génération des données factices sans questions interactives :
-      ```
-      composer db:generate
-      ```
+  - Destruction forcée de la base de données : **` composer db:destruct `**
+  - Création de la base de données : **` composer db:create `**
+  - Application des migrations successives sans questions interactives : **` composer db:apply `**
+  - Génération des données factices sans questions interactives : **` composer db:generate `**
 
