@@ -10,6 +10,7 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
  */
 final class ContactFactory extends PersistentObjectFactory
 {
+    private ?\Transliterator $transliterator;
     /**
      * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
      *
@@ -17,6 +18,8 @@ final class ContactFactory extends PersistentObjectFactory
      */
     public function __construct()
     {
+        parent::__construct();
+        $this->transliterator = \Transliterator::create('Any-Lower; Latin-ASCII');
     }
 
     #[\Override]
@@ -33,11 +36,24 @@ final class ContactFactory extends PersistentObjectFactory
     #[\Override]
     protected function defaults(): array|callable
     {
+        $firstName = self::faker()->firstName;
+        $lastName = self::faker()->lastName;
+        $cleanFirstName = $this->normalizeName($firstName);
+        $cleanLastName = $this->normalizeName($lastName);
+        $domain = self::faker()->safeEmailDomain();
+
         return [
-            'email' => self::faker()->text(100),
-            'firstname' => self::faker()->text(30),
-            'lastname' => self::faker()->text(40),
+            'email' => "{$cleanFirstName}.{$cleanLastName}@{$domain}",
+            'firstname' => $firstName,
+            'lastname' => $lastName,
         ];
+    }
+
+    protected function normalizeName(string $name): string
+    {
+        $cleanName = $this->transliterator->transliterate($name);
+
+        return preg_replace('/[^a-z0-9]+/i', '-', $cleanName);
     }
 
     /**
