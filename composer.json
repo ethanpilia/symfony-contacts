@@ -104,7 +104,10 @@
             "vendor/bin/twig-cs-fixer fix"
         ],
         "test:codeception" : [
-            "codecept clean"
+            "php vendor/bin/codecept clean",
+            "bin/console doctrine:database:drop --force --quiet --env=test",
+            "bin/console doctrine:schema:create --quiet --env=test",
+            "php vendor/bin/codecept run"
         ],
         "test" : [
             "@test:phpcs, @test:twigcs, @test:codeception"
@@ -126,7 +129,7 @@
         "fix:phpcs" : "Fix code with PHP CS Fixer",
         "test:twigcs" : "Test Twig Files with Twig CS Fixer",
         "fix:twigcs" : "Fix Twig files with Twig CS Fixer",
-        "test:codeception" : "Cleans output directory and generated code.",
+        "test:codeception" : "Run all codeception stage (clean '_output', destruct BD, create BD, execute test)",
         "test" : "Run all tests",
         "fix" : "Run all fixers",
         "db": "Run all db stage (destruct, create, apply, generate)"
