@@ -4,18 +4,60 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Contact;
 
+use App\Factory\ContactFactory;
 use App\Tests\Support\ControllerTester;
 
 final class IndexCest
 {
     public function contactListContainsRightNumberOfContacts(ControllerTester $i): void
     {
+        ContactFactory::createMany(5);
+
         $i->amOnPage('/contact');
         $i->seeResponseCodeIs(200);
         $i->seeInTitle('Liste des contacts');
         $i->see('Liste des contacts');
-        $i->seeNumberOfElements('ul li a', 195);
-        $i->click('Andre Sébastien');
-        $i->seeCurrentRouteIs('app_contact_show');
+        $i->seeNumberOfElements('ul li a', 5);
+    }
+
+    public function clickOnFirstContact(ControllerTester $i): void
+    {
+        $joe = ContactFactory::createOne([
+            'firstname' => 'Joe',
+            'lastname' => 'Aaaaaaaaaaaaaaa',
+        ]);
+        ContactFactory::createMany(5);
+
+        $i->amOnPage('/contact');
+        $i->click('Aaaaaaaaaaaaaaa Joe');
+        $i->seeResponseCodeIsSuccessful();
+        $i->seeCurrentRouteIs('app_contact_show', ['id' => (string) $joe->getId()]);
+    }
+
+    public function controlContact(ControllerTester $i): void
+    {
+        ContactFactory::createSequence([
+            [
+                'firstname' => 'Eugène',
+                'lastname' => 'Aaaaaaa',
+            ],
+            [
+                'firstname' => 'Tom',
+                'lastname' => 'Cccccc',
+            ],
+            [
+                'firstname' => 'Sammy',
+                'lastname' => 'Bbbbbb',
+            ],
+            [
+                'firstname' => 'Logan',
+                'lastname' => 'Eeeeeee',
+            ],
+            [
+                'firstname' => 'Jean',
+                'lastname' => 'Aaaaaaa',
+            ],
+        ]
+        );
     }
 }
