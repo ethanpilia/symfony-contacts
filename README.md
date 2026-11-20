@@ -36,7 +36,7 @@ composer test
 ```
 composer fix
 ```
-- Nettoyer le répertoire "_output" et le code généré par Codeception :
+- Initialisation de la base de données avant de lancer les tests :
 ```
 composer test:codeception
 ```
