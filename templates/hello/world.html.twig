@@ -2,7 +2,7 @@
 
 {% block title %}Hello {{ name }} !{% endblock %}
 
-{% block body %}
+{% block main %}
     <h1>Hello {{ name }} !</h1>
     {% for i in 1.. 10 %}
         <p style="color :{{ cycle(['red', 'green'], i) }}">Hello {{ name |capitalize}} ! ({{ i |format_number({min_integer_digit:2})}})</p>

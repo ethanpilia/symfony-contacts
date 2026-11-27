@@ -21,7 +21,7 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
+    <body class="container-xxl d-flex flex-column min-vh-100 pt-0">
     <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ path('app_contact') }}">Contacts</a>
@@ -41,7 +41,12 @@
             </div>
         </div>
     </nav>
-    {% block body %}
+    {% block main %}
     {% endblock %}
+    <footer class="bg-body-tertiary text-center text-muted py-3 mt-auto">
+        <div class="container">
+            MyContacts - © 2026
+        </div>
+    </footer>
     </body>
 </html>
