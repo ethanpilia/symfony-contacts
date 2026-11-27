@@ -36,7 +36,7 @@ final class IndexCest
 
     public function controlContact(ControllerTester $i): void
     {
-        ContactFactory::createSequence([
+        $ContactSequence = ContactFactory::createSequence([
             [
                 'firstname' => 'Eugène',
                 'lastname' => 'Aaaaaaa',
@@ -59,5 +59,14 @@ final class IndexCest
             ],
         ]
         );
+        $i->amOnPage('/contact');
+        $ContactList = $i->grabMultiple('ul li a');
+        $i->assertSame([
+            'Aaaaaaa Eugène',
+            'Aaaaaaa Jean',
+            'Bbbbbb Sammy',
+            'Cccccc Tom',
+            'Eeeeeee Logan',
+        ], $ContactList);
     }
 }
