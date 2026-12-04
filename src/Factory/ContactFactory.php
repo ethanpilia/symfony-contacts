@@ -11,6 +11,7 @@ use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 final class ContactFactory extends PersistentObjectFactory
 {
     private ?\Transliterator $transliterator;
+
     /**
      * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
      *

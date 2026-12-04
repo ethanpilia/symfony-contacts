@@ -62,7 +62,6 @@ EOF;
         }
     }
 
-
     /**
      * The kernel is rebooted for each test but Foundry keeps the configuration (and thus the
      * EntityManager) of the first boot: shut it down so that the next kernel boot recreates it.
