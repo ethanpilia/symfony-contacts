@@ -7,9 +7,7 @@
     <ul class="contacts">
         {% for contact in contacts %}
             <li>
-                <a href="{{ url('app_contact_show', {id: contact.id}) }}"
-                ><span class ='lastname'>{{ contact.lastname|e }} </span>
-                    <span class = 'firstname'>{{ contact.firstname|e }}</span></a>
+                <a href="{{ url('app_contact_show', {id: contact.id}) }}"><span class ='lastname'>{{ contact.lastname|e }} </span><span class = 'firstname'>{{ contact.firstname|e }}</span></a>
             </li>
         {% endfor %}
     </ul>

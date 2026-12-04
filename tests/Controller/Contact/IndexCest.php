@@ -17,7 +17,7 @@ final class IndexCest
         $i->seeResponseCodeIs(200);
         $i->seeInTitle('Liste des contacts');
         $i->see('Liste des contacts');
-        $i->seeNumberOfElements('ul li a', 5);
+        $i->seeNumberOfElements('ul.contacts li a', 5);
     }
 
     public function clickOnFirstContact(ControllerTester $i): void
@@ -60,7 +60,7 @@ final class IndexCest
         ]
         );
         $i->amOnPage('/contact');
-        $ContactList = $i->grabMultiple('ul li a');
+        $ContactList = $i->grabMultiple('ul.contacts li a');
         $i->assertSame([
             'Aaaaaaa Eugène',
             'Aaaaaaa Jean',
