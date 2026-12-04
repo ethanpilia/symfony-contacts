@@ -1,3 +1,13 @@
+
 body {
-    background-color: skyblue;
+    background-color: greenyellow;
+}
+
+.firstname {
+    font-style: italic;
+}
+
+.lastname {
+    font-weight: bold;
+    font-variant: small-caps;
 }
