@@ -115,7 +115,8 @@
             "@test:codeception"
         ],
         "fix" : [
-            "@fix:phpcs, @fix:twigcs"
+            "@fix:phpcs",
+            "@fix:twigcs"
         ],
         "db" : [
             "bin/console doctrine:database:drop --force --if-exists",
