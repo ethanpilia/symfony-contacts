@@ -47,6 +47,7 @@ final class ContactFactory extends PersistentObjectFactory
             'email' => "{$cleanFirstName}.{$cleanLastName}@{$domain}",
             'firstname' => $firstName,
             'lastname' => $lastName,
+            'phone' => self::faker()->numerify('0# ## ## ## ##'),
         ];
     }
 
