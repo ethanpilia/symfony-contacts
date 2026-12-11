@@ -69,4 +69,16 @@ final class IndexCest
             'Eeeeeee Logan',
         ], $ContactList);
     }
+
+    public function searchFormCanBeFilledAndSent(ControllerTester $i): void
+    {
+        $i->amOnPage('/contact');
+        $i->seeResponseCodeIsSuccessful();
+        $i->fillField('search', 'foo');
+        $i->click('Rechercher');
+        $i->seeCurrentRouteIs('app_contact');
+        $i->seeInCurrentUrl('search=foo');
+    }
+
+
 }
