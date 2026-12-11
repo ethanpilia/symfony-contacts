@@ -12,9 +12,10 @@ class CategoryFixtures extends Fixture
     {
         $categories = json_decode(file_get_contents(__DIR__.'/data/Category.json'), true);
 
-        foreach ($categories as $categorie) {
-            CategoryFactory::createOne(['label' => $categorie]);
+        foreach ($categories as $category) {
+            CategoryFactory::createOne([
+                'name' => $category['name'],
+            ]);
         }
-
     }
 }
