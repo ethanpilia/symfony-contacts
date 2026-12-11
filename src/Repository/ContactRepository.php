@@ -44,16 +44,16 @@ class ContactRepository extends ServiceEntityRepository
     /**
      * @return Contact[]
      */
-    public function search(string $searchtext): array
+    public function search(string $searchtext = ''): array
     {
         $qb = $this->createQueryBuilder('c')
             ->orderBy('c.lastname', 'ASC')
-            ->orderBy('c.firstname', 'ASC');
-        if (!empty($text)) {
+            ->addOrderBy('c.firstname', 'ASC');
+        if ($searchtext !== '') {
             $qb
-                ->where('c.lastname LIKE :text')
-                ->orWhere('c.firstname LIKE :text')
-                ->setParameter('text', $searchtext);
+                ->where('c.lastname LIKE :search')
+                ->orWhere('c.firstname LIKE :search')
+                ->setParameter('search', '%' . $searchtext . '%');
         }
 
         return $qb->getQuery()->getResult();
