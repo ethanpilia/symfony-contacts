@@ -49,11 +49,11 @@ class ContactRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('c')
             ->orderBy('c.lastname', 'ASC')
             ->addOrderBy('c.firstname', 'ASC');
-        if ($searchtext !== '') {
+        if ('' !== $searchtext) {
             $qb
                 ->where('c.lastname LIKE :search')
                 ->orWhere('c.firstname LIKE :search')
-                ->setParameter('search', '%' . $searchtext . '%');
+                ->setParameter('search', '%'.$searchtext.'%');
         }
 
         return $qb->getQuery()->getResult();
