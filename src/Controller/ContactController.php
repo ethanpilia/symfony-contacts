@@ -5,22 +5,23 @@ namespace App\Controller;
 use App\Entity\Contact;
 use App\Repository\ContactRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ContactController extends AbstractController
 {
     #[Route('/contact', name: 'app_contact')]
-    public function index(ContactRepository $contactRepository, Request $request): Response
-    {
-        $search = $request->query->get('search', '');
+    public function index(
+        ContactRepository $contactRepository,
+        #[MapQueryParameter] string $search = '',
+    ): Response {
         $contacts = $contactRepository->search($search);
 
-        return $this->render('contact/index.html.twig',
-            ['contacts' => $contacts,
-                'search' => $search,
-            ]);
+        return $this->render('contact/index.html.twig', [
+            'contacts' => $contacts,
+            'search' => $search,
+        ]);
     }
 
     #[Route('/contact/{id}', name: 'app_contact_show', requirements: ['id' => '[0-9]+'])]
