@@ -80,5 +80,26 @@ final class IndexCest
         $i->seeInCurrentUrl('search=foo');
     }
 
-
+    public function searchResultRestrictsContactList(ControllerTester $i): void
+    {
+        ContactFactory::createMany(5);
+        ContactFactory::createSequence([
+            [
+                'firstname' => 'Eugène',
+                'lastname' => 'Aaaa',
+            ],
+            [
+                'firstname' => 'Aaaa',
+                'lastname' => 'Martin',
+            ],
+            [
+                'firstname' => 'Aaaa',
+                'lastname' => 'Aaaa',
+            ],
+        ]);
+        $i->amOnPage('/contact?search=Aaaa');
+        $i->seeResponseCodeIsSuccessful();
+        $i->assertSame(['Aaaa Aaaa', 'Aaaa Eugène', 'Martin Aaaa'], $i->grabMultiple('ul.contacts li a'));
+        $i->seeInField('search', 'Aaaa');
+    }
 }
