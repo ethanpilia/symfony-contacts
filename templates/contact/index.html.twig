@@ -1,10 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des contacts{% endblock %}
+{% block title %}Liste des contacts{% if search %} contenant <em class="text-secondary">{{ search }}</em>{% endif %}{% endblock %}
 
 {% block main %}
-    <h1>Liste des contacts</h1>
-    <ul class="contacts">
+    <h1>{{ block('title')|raw }}</h1>    <ul class="contacts">
         {% for contact in contacts %}
             <li>
                 <a href="{{ url('app_contact_show', {id: contact.id}) }}"><span class ='lastname'>{{ contact.lastname|e }} </span><span class = 'firstname'>{{ contact.firstname|e }}</span></a>
