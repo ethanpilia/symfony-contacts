@@ -10,6 +10,11 @@ class CategoryFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        CategoryFactory::createMany(6);
+        $categories = json_decode(file_get_contents(__DIR__.'/data/Category.json'), true);
+
+        foreach ($categories as $categorie) {
+            CategoryFactory::createOne(['label' => $categorie]);
+        }
+
     }
 }
