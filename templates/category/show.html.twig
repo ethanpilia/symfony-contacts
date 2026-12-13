@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Catégorie {{ category.name }}
+{% endblock %}
+
+{% block main %}
+    <h1>Catégorie {{ category.name }}</h1>
+    {{ include('contact/_contacts.html.twig', {contacts: category.contacts}) }}
+{% endblock %}
+
