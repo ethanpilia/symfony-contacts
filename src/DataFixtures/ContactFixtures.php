@@ -12,4 +12,12 @@ class ContactFixtures extends Fixture
     {
         ContactFactory::createMany(150);
     }
+
+    public function getDependencies(): array
+    {
+        return [
+            CategoryFixtures::class,
+        ];
+    }
+
 }

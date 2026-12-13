@@ -14,4 +14,12 @@ class AppFixtures extends Fixture
 
         $manager->flush();
     }
+
+    public function getDependencies(): array
+    {
+        return [
+            CategoryFixtures::class,
+            ContactFixtures::class,
+        ];
+    }
 }
