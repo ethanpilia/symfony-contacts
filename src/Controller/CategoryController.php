@@ -15,6 +15,7 @@ final class CategoryController extends AbstractController
     {
         $categories = $categoryRepository->createQueryBuilder('c')
             ->leftJoin('c.contacts', 'contact')
+            ->addSelect('COUNT(contact) as count')
             ->groupBy('c')
             ->orderBy('c.name', 'ASC')
             ->getQuery()
