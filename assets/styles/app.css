@@ -15,3 +15,7 @@ body {
 .contacts {
 
 }
+
+.categories .list-group-item:nth-child(even) {
+    background-color: var(--bs-light);
+}
