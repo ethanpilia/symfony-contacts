@@ -16,6 +16,17 @@ class ContactRepository extends ServiceEntityRepository
         parent::__construct($registry, Contact::class);
     }
 
+    public function findWithCategory(int $id): ?Contact
+    {
+        return $this->createQueryBuilder('c')
+            ->leftJoin('c.category', 'category')
+            ->addSelect('category')
+            ->where('c.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     //    /**
     //     * @return Contact[] Returns an array of Contact objects
     //     */
