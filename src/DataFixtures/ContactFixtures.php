@@ -2,10 +2,11 @@
 
 namespace App\DataFixtures;
 
-use App\Factory\ContactFactory;
 use App\Factory\CategoryFactory;
+use App\Factory\ContactFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+
 use function Zenstruck\Foundry\faker;
 
 class ContactFixtures extends Fixture
@@ -17,6 +18,7 @@ class ContactFixtures extends Fixture
             if (faker()->boolean(90)) {
                 $category = CategoryFactory::random();
             }
+
             return ['category' => $category];
         });
     }
@@ -27,5 +29,4 @@ class ContactFixtures extends Fixture
             CategoryFixtures::class,
         ];
     }
-
 }

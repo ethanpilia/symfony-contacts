@@ -4,8 +4,8 @@ namespace App\DataFixtures;
 
 use App\Factory\CategoryFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
-use Doctrine\Persistence\ObjectManager;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
+use Doctrine\Persistence\ObjectManager;
 
 class AppFixtures extends Fixture implements DependentFixtureInterface
 {
@@ -13,6 +13,7 @@ class AppFixtures extends Fixture implements DependentFixtureInterface
     {
         CategoryFactory::createOne();
     }
+
     public function getDependencies(): array
     {
         return [
