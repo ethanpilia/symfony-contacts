@@ -11,5 +11,9 @@
         <dd>{{ contact.firstname|e }}</dd>
         <dt>Adresse mail</dt>
         <dd>{{ contact.email|e }}</dd>
+        <dt>Téléphone</dt>
+        <dd>{{ contact.phone|e }}</dd>
+        <dt>Catégorie</dt>
+        <dd>{{ contact.category.name ?? 'Aucune' }}</dd>
     </dl>
 {% endblock %}
