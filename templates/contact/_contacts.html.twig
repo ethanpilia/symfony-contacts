@@ -1,8 +1,8 @@
-<ul class="contacts">
+<ul class="contacts list-group">
     {% for contact in contacts %}
         <li class="list-group-item">
             <a href="{{ url('app_contact_show', {id: contact.id}) }}"><span class ='lastname'>{{ contact.lastname|e }} </span><span class = 'firstname'>{{ contact.firstname|e }}</span></a>
-            {% if contact.category is not null %}
+            {% if (show_category ?? true) and contact.category is not null %}
                 <span class="badge text-bg-secondary">
                     <a class="nav-link" href="{{ path('app_category_show', {id: contact.category.id}) }}">{{ contact.category.name }}</a>
                 </span>

@@ -6,6 +6,5 @@
 
 {% block main %}
     <h1>Catégorie {{ category.name }}</h1>
-    {{ include('contact/_contacts.html.twig', {contacts: category.contacts}) }}
+    {{ include('contact/_contacts.html.twig', {contacts: category.contacts, show_category: false}) }}
 {% endblock %}
-
