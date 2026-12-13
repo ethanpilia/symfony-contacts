@@ -13,7 +13,10 @@ final class CategoryController extends AbstractController
     #[Route('/category', name: 'app_category')]
     public function index(CategoryRepository $categoryRepository): Response
     {
-        $categories = $categoryRepository->findBy([], ['name' => 'ASC']);
+        $categories = $categoryRepository->createQueryBuilder('c')
+            ->orderBy('c.name', 'ASC')
+            ->getQuery()
+            ->getResult();
 
         return $this->render('category/index.html.twig', [
             'categories' => $categories,
