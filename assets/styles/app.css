@@ -16,6 +16,7 @@ body {
 
 }
 
-.categories .list-group-item:nth-child(even) {
+.categories .list-group-item:nth-child(even),
+.contacts .list-group-item:nth-child(even) {
     background-color: var(--bs-light);
 }
