@@ -39,6 +39,7 @@ final class ContactController extends AbstractController
         $form = $this->createForm(ContactType::class, $contact);
         return $this->render('contact/update.html.twig', [
             'contact' => $contact,
+            'form' => $form,
         ]);
     }
 
