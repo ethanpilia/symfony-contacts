@@ -1,12 +1,12 @@
 <ul class="contacts list-group">
     {% for contact in contacts %}
         <li class="list-group-item">
-            <a href="{{ path('app_contact_update', {id: contact.id}) }}" class="text-warning"><span class="material-symbols-outlined">edit</span></a>
-            <a href="{{ path('app_contact_delete', {id: contact.id}) }}" class="text-danger"><span class="material-symbols-outlined">delete</span></a>
-            <a href="{{ url('app_contact_show', {id: contact.id}) }}"><span class ='lastname'>{{ contact.lastname|e }} </span><span class = 'firstname'>{{ contact.firstname|e }}</span></a>
+            <a href="{{ path('app_contact_update', {id: contact.id}) }}" class="text-warning" aria-label="Modifier {{ contact.lastname }}, {{ contact.firstname }}"><span class="material-symbols-outlined">edit</span></a>
+            <a href="{{ path('app_contact_delete', {id: contact.id}) }}" class="text-danger" aria-label="Supprimer {{ contact.lastname }}, {{ contact.firstname }}"><span class="material-symbols-outlined">delete</span></a>
+            <a href="{{ url('app_contact_show', {id: contact.id}) }}" aria-label="Consulter la fiche contact de {{ contact.lastname }}, {{ contact.firstname }}"><span class ='lastname'>{{ contact.lastname|e }} </span><span class = 'firstname'>{{ contact.firstname|e }}</span></a>
             {% if (show_category ?? true) and contact.category is not null %}
                 <span class="badge text-bg-secondary">
-                    <a class="nav-link" href="{{ path('app_category_show', {id: contact.category.id}) }}">{{ contact.category.name }}</a>
+                    <a class="nav-link" href="{{ path('app_category_show', {id: contact.category.id}) }}" aria-label="Consulter la catégorie {{ contact.category.name }}">{{ contact.category.name }}</a>
                 </span>
             {% endif %}
         </li>
