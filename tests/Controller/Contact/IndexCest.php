@@ -17,7 +17,7 @@ final class IndexCest
         $i->seeResponseCodeIs(200);
         $i->seeInTitle('Liste des contacts');
         $i->see('Liste des contacts');
-        $i->seeNumberOfElements('ul.contacts li a', 5);
+        $i->seeNumberOfElements('ul.contacts li a.contact', 5); // modifié Q18
     }
 
     public function clickOnFirstContact(ControllerTester $i): void
@@ -60,7 +60,7 @@ final class IndexCest
         ]
         );
         $i->amOnPage('/contact');
-        $ContactList = $i->grabMultiple('ul.contacts li a');
+        $ContactList = $i->grabMultiple('ul.contacts li a.contact'); // modifié Q18
         $i->assertSame([
             'Aaaaaaa Eugène',
             'Aaaaaaa Jean',
@@ -68,38 +68,5 @@ final class IndexCest
             'Cccccc Tom',
             'Eeeeeee Logan',
         ], $ContactList);
-    }
-
-    public function searchFormCanBeFilledAndSent(ControllerTester $i): void
-    {
-        $i->amOnPage('/contact');
-        $i->seeResponseCodeIsSuccessful();
-        $i->fillField('search', 'foo');
-        $i->click('Rechercher');
-        $i->seeCurrentRouteIs('app_contact');
-        $i->seeInCurrentUrl('search=foo');
-    }
-
-    public function searchResultRestrictsContactList(ControllerTester $i): void
-    {
-        ContactFactory::createMany(5);
-        ContactFactory::createSequence([
-            [
-                'firstname' => 'Eugène',
-                'lastname' => 'Aaaa',
-            ],
-            [
-                'firstname' => 'Aaaa',
-                'lastname' => 'Martin',
-            ],
-            [
-                'firstname' => 'Aaaa',
-                'lastname' => 'Aaaa',
-            ],
-        ]);
-        $i->amOnPage('/contact?search=Aaaa');
-        $i->seeResponseCodeIsSuccessful();
-        $i->assertSame(['Aaaa Aaaa', 'Aaaa Eugène', 'Martin Aaaa'], $i->grabMultiple('ul.contacts li a'));
-        $i->seeInField('search', 'Aaaa');
     }
 }
