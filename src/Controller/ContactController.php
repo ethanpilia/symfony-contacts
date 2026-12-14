@@ -31,4 +31,26 @@ final class ContactController extends AbstractController
             ['contact' => $contact,
             ]);
     }
+
+    #[Route('/contact/{id}/update', name: 'app_contact_update')]
+    public function update(Contact $contact): Response
+    {
+        return $this->render('contact/update.html.twig', [
+            'contact' => $contact,
+        ]);
+    }
+
+    #[Route('/contact/create', name: 'app_contact_create')]
+    public function create(): Response
+    {
+        return $this->render('contact/create.html.twig');
+    }
+
+    #[Route('/contact/{id}/delete', name: 'app_contact_delete')]
+    public function delete(Contact $contact): Response
+    {
+        return $this->render('contact/delete.html.twig', [
+            'contact' => $contact,
+        ]);
+    }
 }
