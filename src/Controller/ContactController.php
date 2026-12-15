@@ -56,6 +56,7 @@ final class ContactController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_USER')]
     #[Route('/contact/create', name: 'app_contact_create')]
     public function create(Request $request, EntityManagerInterface $entityManager): Response
     {
