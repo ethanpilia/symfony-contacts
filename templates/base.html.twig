@@ -43,7 +43,8 @@
                     <button class="btn btn-outline-success" type="submit">Rechercher</button>
                 </form>
                 {% if app.user %}
-                    <a class="btn btn-secondary ms-2" href="{{ path('app_logout') }}">Déconnexion</a>
+                    <a class="btn btn-secondary ms-2" href="{{ path('app_logout') }}">Déconnexion ({{
+                        app.user.firstname }})</a>
                 {% else %}
                     <a class="btn btn-primary ms-2" href="{{ path('app_login') }}">Connexion</a>
                 {% endif %}
