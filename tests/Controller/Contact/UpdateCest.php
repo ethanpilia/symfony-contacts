@@ -21,4 +21,11 @@ class UpdateCest
         $I->seeInTitle('Édition de Simpson, Homer');
         $I->see('Édition de Simpson, Homer', 'h1');
     }
+
+    public function accessIsRestrictedToAuthenticatedUsers(ControllerTester $i): void
+    {
+        $contact = ContactFactory::createOne();
+        $i->amOnPage("/contact/{$contact->getId()}/update");
+        $i->seeCurrentRouteIs('app_login');
+    }
 }
