@@ -1,8 +1,10 @@
 <ul class="contacts list-group">
     {% for contact in contacts %}
         <li class="list-group-item">
+            {% if is_granted('ROLE_ADMIN') %}
             <a href="{{ path('app_contact_update', {id: contact.id}) }}" class="text-warning" aria-label="Modifier {{ contact.lastname }}, {{ contact.firstname }}"><span class="material-symbols-outlined">edit</span></a>
             <a href="{{ path('app_contact_delete', {id: contact.id}) }}" class="text-danger" aria-label="Supprimer {{ contact.lastname }}, {{ contact.firstname }}"><span class="material-symbols-outlined">delete</span></a>
+            {% endif %}
             <a class="contact" href="{{ url('app_contact_show', {id: contact.id}) }}" aria-label="Consulter la fiche contact de {{ contact.lastname }}, {{ contact.firstname }}"><span class ='lastname'>{{ contact.lastname|e }} </span><span class = 'firstname'>{{ contact.firstname|e }}</span></a>
             {% if (show_category ?? true) and contact.category is not null %}
                 <span class="badge text-bg-secondary">
