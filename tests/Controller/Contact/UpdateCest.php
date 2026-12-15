@@ -5,6 +5,7 @@ namespace App\Tests\Controller\Contact;
 use App\Factory\ContactFactory;
 use App\Factory\UserFactory;
 use App\Tests\Support\ControllerTester;
+use Codeception\Util\HttpCode;
 
 class UpdateCest
 {
@@ -27,5 +28,14 @@ class UpdateCest
         $contact = ContactFactory::createOne();
         $i->amOnPage("/contact/{$contact->getId()}/update");
         $i->seeCurrentRouteIs('app_login');
+    }
+
+    public function accessIsRestrictedToAdminUsers(ControllerTester $i): void
+    {
+        $contact = ContactFactory::createOne();
+        $user = UserFactory::createOne(['roles' => ['ROLE_USER']]);
+        $i->amLoggedInAs($user);
+        $i->amOnPage("/contact/{$contact->getId()}/update");
+        $i->seeResponseCodeIs(HttpCode::FORBIDDEN);
     }
 }
