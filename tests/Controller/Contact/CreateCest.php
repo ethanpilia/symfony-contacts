@@ -21,5 +21,4 @@ class CreateCest
         $i->amOnPage('/contact/create');
         $i->seeCurrentRouteIs('app_login');
     }
-
 }
