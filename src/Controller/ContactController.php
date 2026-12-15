@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class ContactController extends AbstractController
 {
@@ -36,6 +37,7 @@ final class ContactController extends AbstractController
             ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/contact/{id}/update', name: 'app_contact_update', requirements: ['id' => '\d+'])]
     public function update(Contact $contact, Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -73,6 +75,7 @@ final class ContactController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/contact/{id}/delete', name: 'app_contact_delete', requirements: ['id' => '\d+'])]
     public function delete(Contact $contact, Request $request, EntityManagerInterface $entityManager): Response
     {
