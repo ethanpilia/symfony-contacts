@@ -46,4 +46,12 @@ composer db
 ```
 
 ## Configuration de la base de données
-- 
+
+
+## Utilisateurs de démonstration
+| Rôle | Identifiant | Mot de passe |
+| --- | --- | --- |
+| Administrateur (Tony Stark) | `root@example.com` | `test` |
+| Utilisateur (Peter Parker) | `user@example.com` | `test` |
+| 10 Autres Utilisateurs | de forme `user-123@example.com` | `test` |
+
