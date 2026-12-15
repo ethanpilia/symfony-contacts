@@ -42,7 +42,6 @@ final class UserFactory extends PersistentObjectFactory
             'lastname' => self::faker()->lastName(),
             'password' => 'test',
             'roles' => [],
-
         ];
     }
 

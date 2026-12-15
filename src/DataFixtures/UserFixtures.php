@@ -24,5 +24,4 @@ class UserFixtures extends Fixture
         ]);
         UserFactory::createMany(10);
     }
-
 }
