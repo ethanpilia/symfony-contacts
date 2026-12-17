@@ -27,5 +27,7 @@ class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::linkTo(CategoryCrudController::class, 'Catégories', 'fas fa-tags');
+        yield MenuItem::linkTo(ContactCrudController::class, 'Contacts', 'fas fa-address-book');
+        yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fas fa-users');
     }
 }
