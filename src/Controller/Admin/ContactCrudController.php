@@ -34,7 +34,8 @@ class ContactCrudController extends AbstractCrudController
             TextField::new('lastname'),
             EmailField::new('email'),
             TelephoneField::new('phone'),
-            AssociationField::new('category'),
+            AssociationField::new('category')
+                ->setFormTypeOption('choice_label', 'name'),
         ];
     }
 
