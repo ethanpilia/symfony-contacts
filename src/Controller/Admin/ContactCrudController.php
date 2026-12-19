@@ -31,11 +31,11 @@ class ContactCrudController extends AbstractCrudController
         return [
             IdField::new('id')
                 ->hideOnForm(),
-            TextField::new('firstname'),
-            TextField::new('lastname'),
-            EmailField::new('email'),
-            TelephoneField::new('phone'),
-            AssociationField::new('category')
+            TextField::new('firstname', 'Prénom'),
+            TextField::new('lastname', 'Nom'),
+            EmailField::new('email', 'Adresse mail'),
+            TelephoneField::new('phone', 'Téléphone'),
+            AssociationField::new('category', 'Catégorie')
                 ->setFormTypeOption('choice_label', 'name')
                 ->setFormTypeOption('query_builder', function (EntityRepository $entityRepository) {
                     return $entityRepository->createQueryBuilder('c')
