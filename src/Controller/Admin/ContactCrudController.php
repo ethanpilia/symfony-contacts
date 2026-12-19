@@ -11,6 +11,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TelephoneField;
+use Doctrine\ORM\EntityRepository;
 
 class ContactCrudController extends AbstractCrudController
 {
@@ -35,7 +36,11 @@ class ContactCrudController extends AbstractCrudController
             EmailField::new('email'),
             TelephoneField::new('phone'),
             AssociationField::new('category')
-                ->setFormTypeOption('choice_label', 'name'),
+                ->setFormTypeOption('choice_label', 'name')
+                ->setFormTypeOption('query_builder', function (EntityRepository $entityRepository) {
+                    return $entityRepository->createQueryBuilder('c')
+                        ->orderBy('c.name', 'ASC');
+                }),
         ];
     }
 
