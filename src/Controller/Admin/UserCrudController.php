@@ -41,7 +41,17 @@ class UserCrudController extends AbstractCrudController
             TextField::new('firstname', 'Prénom'),
             TextField::new('lastname', 'Nom'),
             EmailField::new('email', 'Adresse mail'),
-            ArrayField::new('roles', 'Rôles'),
+            ArrayField::new('roles', 'Rôles')
+                ->formatValue(function ($value, User $entity) {
+                    if (in_array('ROLE_ADMIN', $entity->getRoles())) {
+                        return '<i class="fa-solid fa-user"></i>';
+                    }
+                    if (in_array('ROLE_USER', $entity->getRoles())) {
+                        return '<i class="fa-solid fa-user-gear"></i>';
+                    }
+
+                    return '';
+                }),
             TextField::new('password', 'Mot de passe')
                 ->onlyOnForms()
                 ->setFormType(PasswordType::class)
