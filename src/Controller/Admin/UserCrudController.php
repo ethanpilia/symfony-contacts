@@ -58,10 +58,21 @@ class UserCrudController extends AbstractCrudController
 
     public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
+        $this->setUserPassword($entityInstance);
+        parent::updateEntity($entityManager, $entityInstance);
+    }
+
+    public function persistEntity(EntityManagerInterface $entityManager, object $entityInstance): void
+    {
+        $this->setUserPassword($entityInstance);
+        parent::persistEntity($entityManager, $entityInstance);
+    }
+
+    private function setUserPassword(User $user): void
+    {
         $password = $this->getContext()->getRequest()->request->all('User')['password'] ?? '';
         if ('' !== $password) {
-            $entityInstance->setPassword($this->passwordHasher->hashPassword($entityInstance, $password));
+            $user->setPassword($this->passwordHasher->hashPassword($user, $password));
         }
-        parent::updateEntity($entityManager, $entityInstance);
     }
 }
