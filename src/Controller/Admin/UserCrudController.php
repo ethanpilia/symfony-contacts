@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 
 class UserCrudController extends AbstractCrudController
 {
@@ -33,6 +34,17 @@ class UserCrudController extends AbstractCrudController
             TextField::new('lastname'),
             EmailField::new('email'),
             ArrayField::new('roles'),
+            TextField::new('password')
+                ->onlyOnForms()
+                ->setFormType(PasswordType::class)
+                ->setRequired(false)
+                ->setFormTypeOptions([
+                    'mapped' => false,
+                    'empty_data' => '',
+                    'attr' => [
+                        'autocomplete' => 'new-password',
+                    ],
+                ]),
         ];
     }
 }
