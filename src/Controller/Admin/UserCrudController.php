@@ -30,11 +30,11 @@ class UserCrudController extends AbstractCrudController
         return [
             IdField::new('id')
                 ->hideOnForm(),
-            TextField::new('firstname'),
-            TextField::new('lastname'),
-            EmailField::new('email'),
-            ArrayField::new('roles'),
-            TextField::new('password')
+            TextField::new('firstname', 'Prénom'),
+            TextField::new('lastname', 'Nom'),
+            EmailField::new('email', 'Adresse mail'),
+            ArrayField::new('roles', 'Rôles'),
+            TextField::new('password', 'Mot de passe')
                 ->onlyOnForms()
                 ->setFormType(PasswordType::class)
                 ->setRequired(false)
