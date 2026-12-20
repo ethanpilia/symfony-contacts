@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\User;
+use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
@@ -53,5 +54,14 @@ class UserCrudController extends AbstractCrudController
                     ],
                 ]),
         ];
+    }
+
+    public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
+    {
+        $password = $this->getContext()->getRequest()->request->all('User')['password'] ?? '';
+        if ('' !== $password) {
+            $entityInstance->setPassword($this->passwordHasher->hashPassword($entityInstance, $password));
+        }
+        parent::updateEntity($entityManager, $entityInstance);
     }
 }
