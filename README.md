@@ -1,7 +1,31 @@
-# Symfony 7.4
+# MyContacts – Symfony 7.4
+
+![Liste des contacts](docs/contacts.png)
+
+![Page de Connexion](docs/connect.png)
+
+![Liste des catégories](docs/category.png)
+
+![Création Contact](docs/create.png)
+
+![Back-office](docs/admin.png)
+
+Application web de gestion de contacts : recherche, catégories, formulaires validés, authentification avec rôles et back-office d'administration.
+
+## Contexte
+Projet réalisé en 2ᵉ année de BUT Informatique à l'IUT de Reims (2026-2027), en suivant le sujet de TP « symfony-contacts » de la ressource R3.01 – Développement web.
 
 ## Auteur
-Ethan PILIA (`pili0002`)
+Ethan PILIA
+
+## Technologies
+- PHP 8.2+ et Symfony 7.4
+- Doctrine ORM et MariaDB
+- Twig et Bootstrap 5
+- EasyAdmin 5 pour le back-office
+- Foundry et Faker pour les données de démonstration
+- Codeception pour les tests fonctionnels
+- PHP CS Fixer et Twig CS Fixer pour la qualité du code
 
 ## Fonctionnalités
 - **Contacts** : liste triée par nom puis prénom, recherche par nom ou prénom, fiche détaillée (adresse mail, téléphone, catégorie)
@@ -14,6 +38,19 @@ Ethan PILIA (`pili0002`)
     - modification et suppression d'un contact : administrateurs
 - **Back-office** (EasyAdmin) réservé aux administrateurs : gestion des catégories, des contacts et des utilisateurs (avec hachage du mot de passe)
 
+<!-- AJOUT : organisation du code -->
+## Organisation du code
+| Dossier | Contenu |
+| --- | --- |
+| `src/Controller/` | Contrôleurs de l'application (contacts, catégories, connexion) |
+| `src/Controller/Admin/` | Tableau de bord et CRUD du back-office EasyAdmin |
+| `src/Entity/` | Entités Doctrine : `Contact`, `Category`, `User` |
+| `src/Repository/` | Requêtes personnalisées (recherche, jointures, comptage) |
+| `src/Form/` | Formulaire `ContactType` |
+| `src/Factory/` et `src/DataFixtures/` | Génération des données de démonstration |
+| `templates/` | Vues Twig |
+| `tests/` | Tests fonctionnels Codeception |
+
 ## Prérequis
 - **PHP 8.2** ou **supérieur**, avec les extensions `ctype`, `iconv`, `intl`, `pdo_mysql` et `pdo_sqlite` (utilisée par les tests)
 - **Composer**
@@ -22,8 +59,10 @@ Ethan PILIA (`pili0002`)
 
 ## Installation / Configuration
 1. Cloner le dépôt :
+<!-- MODIFIÉ : adresse GitHub au lieu du GitLab de l'IUT -->
 ```
-git clone https://iut-info.univ-reims.fr/gitlab/pili0002/symfony-contacts.git
+git clone https://github.com/TON-PSEUDO/symfony-contacts.git
+cd symfony-contacts
 ```
 2. Installer les dépendances :
 ```
